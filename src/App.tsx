@@ -33,9 +33,9 @@ type MagnetProps = {
 }
 
 type ServiceItem = {
-  number: string
-  title: string
-  description: string
+    number: string
+    title: string
+    description: string
 }
 
 type ProjectItem = {
@@ -43,39 +43,45 @@ type ProjectItem = {
   category: string
   name: string
   description: string
-  images: [string, string, string]
+    images: [string, string, string]
 }
 
 const services: ServiceItem[] = [
   {
     number: '01',
-    title: 'Rubber Compounding',
+    title: 'Rubber Compound',
     description:
       'Customized and reprocessed rubber compounds arranged around hardness, durability, and end-use performance for industrial buyers.',
   },
   {
     number: '02',
-    title: 'Carbon Filler Supply',
+    title: 'Carbon Black',
     description:
       'Commercial carbon black positioning for reinforcement, pigmentation, and durable formulation support across manufacturing lines.',
   },
   {
     number: '03',
-    title: 'Polymer Recovery',
+    title: 'LD Plastic',
     description:
-      'TPU, LD, and recovered plastic material streams shaped into cleaner, more usable supply for repeat production cycles.',
+      'Flexible low-density plastic material streams shaped into cleaner, more usable supply for packaging and extrusion cycles.',
   },
   {
     number: '04',
-    title: 'PVB Material Streams',
+    title: 'PVB Region',
     description:
-      'PVB region and roll formats prepared for laminated glass reuse, sound applications, adhesive systems, and industrial recycling paths.',
+      'PVB region formats prepared for laminated glass reuse, adhesion-driven applications, and industrial recycling paths.',
   },
   {
     number: '05',
-    title: 'Supply Coordination',
+    title: 'PVB Roll',
     description:
-      'Direct commercial communication, product detailing, and dispatch-oriented presentation designed to reduce friction for buyers.',
+      'Recovered PVB roll stock positioned for acoustic layers, adhesives, and circular-use manufacturing discussions.',
+  },
+  {
+    number: '06',
+    title: 'TPU Material',
+    description:
+      'Premium thermoplastic polyurethane supply presented for durability, flexibility, and cleaner product-facing material communication.',
   },
 ]
 
@@ -94,6 +100,42 @@ const projects: ProjectItem[] = [
   },
   {
     number: '02',
+    category: 'Filler Systems',
+    name: 'Carbon Black Supply View',
+    description:
+      'Commercial filler presentation focused on reinforcement value, process confidence, and dark material consistency.',
+    images: [
+      '/Images/Carbonn black/Carbonn black.jpeg',
+      '/Images/Carbonn black/Carbonn black.jpeg',
+      '/Images/Carbonn black/Carbonn black.jpeg',
+    ],
+  },
+  {
+    number: '03',
+    category: 'Flexible Polymer',
+    name: 'LD Recovery Stream',
+    description:
+      'A simpler, cleaner presentation for low-density plastic sourcing, recovery, and fabrication-focused buyer conversations.',
+    images: [
+      '/Images/Ld/Ld.jpeg',
+      '/Images/Ld/Ld.jpeg',
+      '/Images/Ld/Ld.jpeg',
+    ],
+  },
+  {
+    number: '04',
+    category: 'Specialty Resin',
+    name: 'PVB Region Material',
+    description:
+      'Single-category showcase for PVB region material with a more premium framing around reuse and adhesion-driven utility.',
+    images: [
+      '/Images/Pvb region/Pvb region.jpeg',
+      '/Images/Pvb region/Pvb region.jpeg',
+      '/Images/Pvb region/Pvb region.jpeg',
+    ],
+  },
+  {
+    number: '05',
     category: 'Circular PVB',
     name: 'PVB Recovery Stream',
     description:
@@ -105,15 +147,15 @@ const projects: ProjectItem[] = [
     ],
   },
   {
-    number: '03',
-    category: 'Polymer & Fillers',
-    name: 'Multi-Material Supply View',
+    number: '06',
+    category: 'Premium Thermoplastic',
+    name: 'TPU Material Range',
     description:
-      'A clean showcase for TPU, LD, and Carbon Black lines where commercial polish matters as much as the product itself.',
+      'A polished thermoplastic material card built around flexibility, abrasion resistance, and premium visual communication.',
     images: [
       '/Images/Tpu/Tpu.jpeg',
-      '/Images/Ld/Ld.jpeg',
-      '/Images/Carbonn black/Carbonn black.jpeg',
+      '/Images/Tpu/Tpu.jpeg',
+      '/Images/Tpu/Tpu.jpeg',
     ],
   },
 ]
@@ -140,6 +182,9 @@ const marqueeTiles = [
   '/Images/Pvb region/Pvb region.jpeg',
   '/Images/Ld/Ld.jpeg',
   '/Images/Rubber compound/Rubber compound 3.jpeg',
+  '/Images/Tpu/Tpu.jpeg',
+  '/Images/Pvb region/Pvb region.jpeg',
+  '/Images/Ld/Ld.jpeg',
 ]
 
 function FadeIn({
@@ -353,7 +398,7 @@ function HeroSection() {
 
       <div className="relative flex flex-1 flex-col justify-between overflow-hidden">
         <FadeIn delay={0.15} y={40} className="overflow-hidden">
-          <h1 className="hero-heading mt-4 w-full text-center text-[17vw] font-black uppercase leading-none tracking-tight sm:mt-4 sm:whitespace-nowrap sm:text-[15vw] md:-mt-5 md:text-[16vw] lg:text-[17.5vw]">
+          <h1 className="hero-heading relative z-0 mt-4 w-full text-center text-[19vw] font-black uppercase leading-none tracking-tight opacity-95 sm:mt-4 sm:whitespace-nowrap sm:text-[15vw] md:-mt-5 md:text-[16vw] lg:text-[17.5vw]">
             Vortak
           </h1>
         </FadeIn>
@@ -361,7 +406,7 @@ function HeroSection() {
         <FadeIn
           delay={0.6}
           y={30}
-          className="pointer-events-none absolute left-1/2 top-[55%] z-10 w-[220px] -translate-x-1/2 -translate-y-1/2 sm:bottom-0 sm:top-auto sm:w-[320px] sm:translate-y-0 md:w-[440px] lg:w-[520px]"
+          className="pointer-events-none absolute left-1/2 top-[53%] z-10 w-[220px] -translate-x-1/2 -translate-y-1/2 sm:bottom-0 sm:top-auto sm:w-[320px] sm:translate-y-0 md:w-[440px] lg:w-[520px]"
         >
           <Magnet className="pointer-events-auto">
             <div className="relative overflow-hidden rounded-[1.6rem] border border-white/15 bg-white/[0.03] p-2.5 backdrop-blur-xl shadow-[0_30px_90px_rgba(0,0,0,0.45)] sm:rounded-[2rem] sm:p-3">
@@ -386,7 +431,7 @@ function HeroSection() {
           </Magnet>
         </FadeIn>
 
-        <div className="relative z-20 mt-auto flex flex-col items-start justify-between gap-5 pb-7 pt-[20rem] sm:flex-row sm:items-end sm:pt-0 sm:pb-8 md:pb-10">
+        <div className="relative z-20 mt-auto flex flex-col items-start justify-between gap-5 pb-7 pt-[16rem] sm:flex-row sm:items-end sm:pt-0 sm:pb-8 md:pb-10">
           <FadeIn delay={0.35} y={20}>
             <p className="max-w-[220px] text-[clamp(0.75rem,1.4vw,1.5rem)] font-light uppercase tracking-wide leading-snug text-[#D7E2EA] sm:max-w-[220px] md:max-w-[260px]">
               premium raw materials, recovery systems, and product-ready industrial supply crafted for standout presentation
@@ -634,7 +679,7 @@ function ProjectsSection() {
         </h2>
       </FadeIn>
 
-      <div className="space-y-8">
+      <div className="space-y-6 md:space-y-8">
         {projects.map((project, index) => (
           <ProjectCard
             key={project.number}
